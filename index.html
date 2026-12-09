@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Новогодний адвент CYB|TEAM</title>
+<meta name="claude:search" content="Страница новогоднего ивента для дружеского чата: календарь из 22 ежедневных заданий с 10 по 31 декабря, задание дня, правила начисления очков-снежинок, бонусы, Тайный Санта и награды. Тёмная зимняя ночь со снегопадом, адвент-календарь в виде карточек.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: праздничный, дружеский, как закреп в чате, но аккуратнее
+   IDEA: адвент-календарь — ряд «окошек»-дней, сегодняшнее открыто
+   PICTURE: ночная ёлка под снегопадом + большое «задание дня»
+   COLOUR/TYPE: хвойная ночь, снег, ягодно-красный акцент; Unbounded + Manrope
+   LAYOUT: герой с заданием дня, календарь, правила, награды, участники */
+:root{color-scheme:dark;--bg:#0b1f1a;--bg2:#10291f;--card:#14322a;--ink:#f3f7f4;--muted:#a9c1b6;--red:#ff3d5a;--gold:#ffd166;--line:#24463b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(24px,4vw,34px);margin-bottom:22px}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.wrap{max-width:1140px;margin:0 auto}
+.muted{color:var(--muted)}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:rgba(11,31,26,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;align-items:center;padding:10px max(5vw,16px);overflow-x:auto}
+nav b{font-family:Unbounded;font-size:15px;margin-right:auto;white-space:nowrap}
+nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:99px;white-space:nowrap;font-weight:600;font-size:14px}
+nav a:hover{color:var(--ink);background:var(--card)}
+</style>
+<nav><div class="wrap"><b>CYB|TEAM ❄</b><a href="#today">Сегодня</a><a href="#calendar">Календарь</a><a href="#rules">Правила</a><a href="#santa">Тайный Санта</a><a href="#prizes">Награды</a><a href="#bdays">Дни рождения</a></div></nav>
+
+<style>
+.hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 80% 0%,#1d4a3c 0%,var(--bg) 60%)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(34px,6vw,58px)}
+.hero h1 span{color:var(--gold)}
+.dates{display:inline-block;margin:14px 0 22px;padding:6px 14px;border:1px solid var(--line);border-radius:99px;font-weight:600}
+.today{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 24px;box-shadow:0 20px 50px -20px #000}
+.today small{color:var(--gold);font-weight:800}
+.today h3{font-size:22px;margin:8px 0 6px}
+.pts{display:inline-flex;gap:6px;align-items:center;background:var(--red);color:#fff;font-weight:800;border-radius:99px;padding:3px 12px;font-size:14px;white-space:nowrap}
+.count{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.count div{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px 16px;text-align:center;min-width:84px}
+.count b{display:block;font-family:Unbounded;font-size:26px}.count span{font-size:13px;color:var(--muted)}
+.tree{width:100%;max-width:420px;justify-self:center}
+.snow{position:absolute;inset:0;pointer-events:none}
+.snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(30px,110vh)}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.tree{max-width:240px;order:-1}}
+</style>
+<header class="hero band" id="today">
+  <div class="snow" id="snow"></div>
+  <div class="wrap">
+    <div>
+      <h1>Новогодний адвент <span>CYB|TEAM</span></h1>
+      <div class="dates">10 — 31 декабря · 22 дня · 22 задания</div>
+      <div class="today" id="todayCard"></div>
+      <div class="count" id="count"></div>
+    </div>
+    <svg class="tree" viewBox="0 0 300 340" aria-hidden="true">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f8f5b"/><stop offset="1" stop-color="#14532d"/></linearGradient></defs>
+      <ellipse cx="150" cy="318" rx="120" ry="14" fill="#fff" opacity=".12"/>
+      <rect x="135" y="275" width="30" height="40" rx="4" fill="#6b3f1f"/>
+      <polygon points="150,40 250,280 50,280" fill="url(#g)"/>
+      <polygon points="150,40 250,280 150,280" fill="#000" opacity=".15"/>
+      <path d="M85 210 Q150 240 220 200 M105 150 Q150 175 200 140 M120 100 Q150 115 180 95" stroke="#ffd166" stroke-width="3" fill="none" opacity=".8"/>
+      <g fill="#ff3d5a"><circle cx="100" cy="225" r="8"/><circle cx="190" cy="215" r="8"/><circle cx="150" cy="165" r="7"/><circle cx="120" cy="120" r="6"/></g>
+      <g fill="#ffd166"><circle cx="160" cy="238" r="7"/><circle cx="125" cy="180" r="6"/><circle cx="180" cy="135" r="6"/></g>
+      <polygon points="150,14 158,34 180,35 163,48 169,70 150,58 131,70 137,48 120,35 142,34" fill="#ffd166"/>
+      <rect x="200" y="280" width="46" height="36" rx="4" fill="#ff3d5a"/><rect x="219" y="280" width="8" height="36" fill="#ffd166"/>
+      <rect x="62" y="290" width="38" height="26" rx="4" fill="#f3f7f4"/><rect x="77" y="290" width="8" height="26" fill="#ff3d5a"/>
+    </svg>
+  </div>
+</header>
+
+<style>
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;position:relative}
+.day .d{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.day .d b{font-family:Unbounded;font-size:20px;white-space:nowrap}
+.day p{margin:0;font-size:15px}
+.day.past{opacity:.6}
+.day.locked{background:repeating-linear-gradient(135deg,var(--card) 0 12px,#112c24 12px 24px);border-style:dashed}
+.day.locked p{font-size:14px}.lock{font-size:18px}
+.day.now{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
+.day.now::after{content:"сегодня";position:absolute;top:-10px;left:14px;background:var(--gold);color:#1a1a1a;font-weight:800;font-size:12px;padding:1px 10px;border-radius:99px}
+.tag{font-size:12px;font-weight:800;color:var(--gold)}
+.day .pts{font-size:13px;padding:2px 10px}
+</style>
+<section class="band" id="calendar" style="background:var(--bg2)">
+  <div class="wrap">
+    <h2>Календарь заданий</h2>
+    <p class="muted" style="margin-top:-10px">Задания открываются по одному: каждый день в 18:00 по Москве. На выполнение — сутки.</p>
+    <div class="cal" id="cal"></div>
+  </div>
+</section>
+
+<style>
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+.box h3{font-size:18px;margin-bottom:12px}
+.box ul{margin:0;padding-left:20px}.box li{margin:6px 0}
+.legend{display:grid;gap:8px}
+.legend div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:6px}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}}
+</style>
+<section class="band" id="rules">
+  <div class="wrap">
+    <h2>Правила и очки ❄</h2>
+    <div class="grid2">
+      <div class="box">
+        <h3>Как участвовать</h3>
+        <ul>
+          <li>Выполни задание в чате в течение суток после публикации.</li>
+          <li>Присоединиться к ивенту можно в любой день.</li>
+          <li>Пропустил день — ничего страшного, просто бери следующее.</li>
+          <li>Таблица лидеров обновляется в закрепе каждый вечер.</li>
+          <li>Желательно поставить новогоднюю аву 🎄</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Сколько дают снежинок</h3>
+        <div class="legend">
+          <div><span>Лёгкое задание (ава, фото, вопрос дня)</span><b>1 ❄</b></div>
+          <div><span>Творческое (рисунок, мем, эстафета)</span><b>2 ❄</b></div>
+          <div><span>Игра — победителю</span><b>2–3 ❄</b></div>
+          <div><span>Квест (каждая часть)</span><b>3 ❄</b></div>
+          <div><span>Тайный Санта — подарок вручён</span><b>5 ❄</b></div>
+          <div><span>⭐ Привёл активного участника</span><b>+3 ❄</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.santa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:s}
+.santa div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.santa b{display:block;font-family:Unbounded;color:var(--gold);font-size:20px;margin-bottom:4px;white-space:nowrap}
+@media(max-width:720px){.santa{grid-template-columns:1fr}}
+</style>
+<section class="band" id="santa" style="background:var(--bg2)">
+  <div class="wrap">
+    <h2>🎅 Тайный Санта</h2>
+    <div class="santa">
+      <div><b>18 декабря</b>Жеребьёвка: каждый тайно получает участника, которому дарит подарок.</div>
+      <div><b>18–29 декабря</b>Готовим подарок: TG-подарок, открытку, стикерпак или что-то своё.</div>
+      <div><b>30 декабря</b>Дарим и показываем в чате, что получили. Вручил — 5 ❄.</div>
+    </div>
+  </div>
+</section>
+
+<style>
+.prize{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.prize .box.main{background:linear-gradient(135deg,#7a1630,#2a0f16);border-color:#9b2440}
+.prize .big{font-family:Unbounded;font-size:clamp(22px,3vw,28px);margin:6px 0}
+@media(max-width:720px){.prize{grid-template-columns:1fr}}
+</style>
+<section class="band" id="prizes">
+  <div class="wrap">
+    <h2>🎁 Награды</h2>
+    <div class="prize">
+      <div class="box main"><span class="tag">ПОБЕДИТЕЛЮ</span><div class="big">🏆 Секретный приз</div><p class="muted" style="color:#f3d6dc">Тот самый, который не был выдан в прошлом году. Раскрываем 31 декабря — подсказки спрятаны в квесте.</p></div>
+      <div class="box"><span class="tag">ВСЕМ АКТИВНЫМ</span><div class="big">🎁 Подарки в Telegram</div><p class="muted">Итоги подводим в новогоднюю ночь, 31 декабря.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.next-bd{display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:linear-gradient(135deg,#3a2a06,#1d1503);border:1px solid #6b5214;border-radius:18px;padding:18px 22px;margin-bottom:22px}
+.next-bd .ic{font-size:34px}
+.next-bd b{font-family:Unbounded;font-size:clamp(18px,2.6vw,24px);color:var(--gold)}
+.seasons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.season{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.season h3{font-size:16px;margin-bottom:10px}
+.bd{display:flex;justify-content:space-between;gap:10px;padding:6px 8px;border-radius:10px}
+.bd span:last-child{color:var(--muted);white-space:nowrap}
+.bd.today{background:var(--gold);color:#1a1a1a;font-weight:800}.bd.today span:last-child{color:#1a1a1a}
+.bd.soon{background:rgba(255,209,102,.12)}
+@media(max-width:980px){.seasons{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.seasons{grid-template-columns:1fr}}
+</style>
+<section class="band" id="bdays">
+  <div class="wrap">
+    <h2>🎂 Дни рождения киберов</h2>
+    <div class="next-bd" id="nextBd"></div>
+    <div class="seasons" id="seasons"></div>
+  </div>
+</section>
+
+<style>
+.people{display:flex;flex-wrap:wrap;gap:8px}
+.people span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-weight:600}
+footer{padding:28px max(5vw,16px);text-align:center;color:var(--muted);border-top:1px solid var(--line);font-size:14px}
+</style>
+<section class="band" style="background:var(--bg2)">
+  <div class="wrap">
+    <h2>🎄 Участники</h2>
+    <p class="muted" style="margin-top:-10px">Записались на ивент. Количество не ограничено — чем больше людей, тем лучше!</p>
+    <div class="people" id="people"></div>
+  </div>
+</section>
+<footer>CYB|TEAM · Зимний ивент 2026–2027 ❄</footer>
+
+<script>
+{
+const days=[[10, "k+bsr1S1wLyv4oDjtrL7Qw2k+rHT/YXghufjqdL9xrTtTf2Q4Irm36jh/PS10U38sxDigrPEs7yk2UG8reKO4oCzzbKYpNix1fy9HhLmwqnS/ci1372YEuCI5+Op1/3EtOO9leKC4ouzx7KYVLXevZPih+KCsvmynaTXsdb9h+CP5tup1w2W5fVN/YPgjObeqOH89Q==", "UllKBkZM", "s9izr6TVsO38sA=="], [11, "s+ayk6XksO/9guCA5+9ZspCk27Hf/Yzggebdqdb9ybTvvKMS4ILm0ajhDaTdQb2S47DijrLxspak3UG8rOKK47azwbKQ", "Ug==", ""], [12, "s+6ykKTVsdf9jOCO5+Ko4P3Gtd9XDeKK4oazw0L9wLXRvZ/ijeKIQ6jg/P9Fsd8N47fihrL7sphUtdlN/YjggubZWbOspeux2f2CEOKJs8eykqTVsdYS", "Ug==", ""], [13, "s92yk6XnsdMN47HihLPHspik3EG8vOKL4oyzwU4NpNux1/2P4IIWs8GylqTdQb2f4ojigrPJQv3JtdFN/LHgiebbqOT89w==", "Ug==", ""], [14, "s+uylaTfsO/9jOGy5tup3/3ERbHS/LLgjBazzbKQpN1BvK3ijuKAs82ymKTYsdX8vRDjtbL+sp2l5LDv/Y/giubZqdz9xg==", "UZvivkc=", "s+GynqXlsd0="], [15, "s+SynaXlsdX8s+Gx5tpZs6yk2LHY/YHgjObRqdr9zrXRTf2AEGJXChcWDaTdsdb9ihDiibPJspal6bDr/Yfgjg==", "UQ==", ""], [16, "s+uyk6TasO39jOGzFrPNspCl6ltN/LfhsebXqOr9zLXYTf2N4Izm16nS/PS1372XEuCAFrL7sp+k27HY/YsQ4oCzwbKapNix1Q==", "Ug==", ""], [17, "odKyt6XnsdMN473jtLPHQvz1tdu9neKH4oazwl3vz0WD7bkS4bHm0KnS/cC10b2UEuCC5tGo4P3KtOG9nRLhs+fhqdL89LTqvKgS4bTm26jg/cS04039iuCFFrL+sp2l57Hd", "UZvivkc=", "s+GynqXlsd0="], [18, "s++ymKXlsdj9g+G+5/Kp0P3OtdFN/ZDggubaqd/9yrXSvZMS4JPm06nf/Pa06g==", "gfn2", "s9iynaTYsO/9gg=="], [19, "s9iymaTQsdb9guCLFrPFspik2UG9kuOw4ohDqd/9xLTpTfy14ILn4Q==", "UQ==", ""], [20, "s+uylaTRsdj9jOG15tOo4A1fRaPG/ajhsubdqdj9yrXVvZXii/CN", "UA==", "s+GynqXlsd0="], [21, "s9mynaXksOz9iOCC5tRUs6Cl5LDv/YLhtubWqOD9xF9BvZfigOKAs82zpqTcQb2Z4o7iibPBs6yl7rHf/YLgh+fhWbKTpNGx0P2MEOKJsvmymKTRsdb9jOCE5tap3/3MtdQ=", "UQ==", ""], [22, "s9qynqTVsdn9guCLFrL6s6qk1bDs/LDgj+bbqdj9xEWx0v2MEOO7s8Wyk6TRsdr9ig==", "UQ==", "s+GynqXlsd0="], [23, "s+Syk6TXsdP9geCM5tep3/3MtdhN/Y/giubZWbKQpNVBvZPihOKOs8RC/cC11L2Q47w=", "Ug==", ""], [24, "s+qyk6TesdP8s+CM5tGp0v3Jtdm9mBLymeb4qOH887TpvZ3jvxLm3qnc/ca1372e4o7igrPEs6Kl6kG9neKC4oahwg==", "UA==", "s+qyk6TesdP8s+CM5tGp0v3Jtdm9mA=="], [25, "s+Syk6TXsdP9geCM5tep3/3MtdhN/YjggObbqdUNpNqw7f2MEOOys8GylqXpsdH8uRDijkOp3f3BtOC9kOKI", "UZvivkc=", "s+GynqXlsd0="], [26, "s+qyk6TesdP8s+CM5tGp0v3Jtdm9mBLymeb/qdf9yEWx3v2M4Ibm07vZ", "UA==", "s+qyk6TesdP8s+CM5tGp0v3Jtdm9mA=="], [27, "s+uyk6TasO39jOGzFrPNspCl6ltN/YHgiebTqdD9ybXfvZgS4bPm3anT/P+0472V4oUS5+Gp0P3KtdS9nuKOEgRTS1QNpNax0/2G4II=", "Ug==", ""], [28, "s+Oyn6TQsOz8sB3jvrPBs6ml5bHT/YDgiObTVUL887XRvKzjsuO6Q0g=", "UA==", "s+Oyn6TQsOz8sA=="], [29, "s+Oyn6TQsOz8sB3jvrPBs6ml5bHT/YDgiObTVUL887XRvKzjsuO6Q0s=", "UA==", "s+Oyn6TQsOz8sA=="], [30, "s9uynaTcsdD8ueCLFrPYsp2k2LDv/YIKEubXqdL89LXZvZES4I3m3anW/cS04b2X4ogT", "Vg==", "s9iynaTYsO/9gg=="], [31, "s+ayk6TTsdj9ieCC5t6p2v3BRbDq/YLhsOfgWbKQpNVBXx0ABxLm0Knc/cBLQb2147LiiLPKspVUtdlN/LPgh+bZqOL9wbTjvZDju+KPQ6nd/PS12b2aEw==", "Ug==", "s92ylaTYsd39iQ=="]];
+const people=['Найт','Геода','Самурай','Мелон','Кени','Клоун','Дед','Тимур','Диснейка','Китти','Лонели','Скептик'];
+const K=[...'cyb-team-2026'].map(c=>c.charCodeAt(0));
+const dec=b=>{const r=atob(b);const u=new Uint8Array(r.length);for(let i=0;i<r.length;i++)u[i]=r.charCodeAt(i)^K[i%K.length];return new TextDecoder().decode(u)};
+const opensAt=d=>d===10?Date.UTC(2026,11,9,21,0):Date.UTC(2026,11,d,15,0); // 18:00 МСК, первое — сразу
+const nowMs=Date.now();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const open=days.filter(x=>nowMs>=opensAt(x[0]));
+const cur=open[open.length-1];
+const next=days.find(x=>nowMs<opensAt(x[0]));
+
+document.getElementById('cal').innerHTML=days.map(x=>{
+  const d=x[0];
+  if(nowMs<opensAt(d)) return `<div class="day locked"><div class="d"><b>${d} дек</b><span class="lock">🔒</span></div><p class="muted">Откроется ${d} декабря в 18:00</p></div>`;
+  const t=dec(x[1]),p=dec(x[2]),tag=dec(x[3]);
+  const cls=cur&&cur[0]===d?'now':'past';
+  return `<div class="day ${cls}"><div class="d"><b>${d} дек</b>${p!=='—'?`<span class="pts">${esc(p)} ❄</span>`:''}</div>${tag?`<span class="tag">${esc(tag)}</span>`:''}<p>${esc(t)}</p></div>`;
+}).join('');
+
+const tc=document.getElementById('todayCard');
+const nextLine=next?`<p class="muted" style="margin:12px 0 0">Следующее задание откроется <b style="color:var(--ink)">${next[0]} декабря в 18:00</b> <span id="nx"></span></p>`:'';
+if(cur){tc.innerHTML=`<small>ЗАДАНИЕ ДНЯ · ${cur[0]} ДЕКАБРЯ</small><h3>${esc(dec(cur[1]))}</h3><span class="pts">${esc(dec(cur[2]))} ❄</span>${nextLine}`;}
+else{tc.innerHTML=`<small>СКОРО СТАРТ</small><h3>Первое задание — 10 декабря</h3>`;}
+if(next){const nx=()=>{const el=document.getElementById('nx');if(!el)return;let ms=opensAt(next[0])-Date.now();if(ms<=0){location.reload();return}const h=Math.floor(ms/36e5),m=Math.floor(ms/6e4)%60;el.textContent=`(через ${h} ч ${m} мин)`};nx();setInterval(nx,30000);}
+
+const end=new Date(2027,0,1,0,0,0);
+const cnt=document.getElementById('count');
+const tick=()=>{let ms=end-new Date();if(ms<0)ms=0;
+  const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60;
+  cnt.innerHTML=`<div><b>${d}</b><span>дней</span></div><div><b>${h}</b><span>часов</span></div><div><b>${m}</b><span>минут</span></div><div style="align-self:center;border:0;background:none;text-align:left;min-width:0"><span>до Нового года</span></div>`;};
+tick();setInterval(tick,30000);
+
+
+const bdays=[
+ ['❄️ Зима',[['Тимур',12,10],['Фризикс',1,22],['Кени',2,6],['Геода',2,9],['Самурай',2,17],['Шайни',2,22],['Аза',2,25],['Петрович',2,26],['Ва',2,28]]],
+ ['🌱 Весна',[['Глеб',3,12],['Дарк',3,19],['Дед',3,21],['Херо',3,26],['Шкаф',3,26],['Лорд',3,29],['Зеницу',4,1],['Отис',4,9],['Найт',4,23],['Клоун',4,24]]],
+ ['☀️ Лето',[['Китти',6,4],['Ликс',6,9],['Гасти',6,9],['Еретик',6,30],['Зенти',7,2],['Виталя',7,2],['Легоголик',7,13],['Квантик',7,18],['Веспера',7,20],['Вотермелон',8,3],['Драг',8,4],['Фембой',8,5],['Элита',8,5],['Мага',8,16],['Костя',8,28],['Вельвет',8,31]]],
+ ['🍁 Осень',[['Максим',9,14],['Босин',10,3],['Лонели',10,12],['Вельветова',10,17],['Токсик',10,19],['Ласти',11,1],['Диснейка',11,12],['Ботаник',11,12],['Менделеев',11,17],['Блуд',11,18],['Вампир',11,24],['Мелон',11,25]]],
+];
+const MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const t0=new Date();t0.setHours(0,0,0,0);
+const daysTo=(m,d)=>{let x=new Date(t0.getFullYear(),m-1,d);if(x<t0)x=new Date(t0.getFullYear()+1,m-1,d);return Math.round((x-t0)/864e5)};
+const all=bdays.flatMap(s=>s[1]);
+document.getElementById('seasons').innerHTML=bdays.map(([n,list])=>`<div class="season"><h3>${n}</h3>${list.map(([nm,m,d])=>{const k=daysTo(m,d);return `<div class="bd ${k===0?'today':(k<=14?'soon':'')}"><span>${k===0?'🎉 ':''}${esc(nm)}</span><span>${d} ${MON[m-1]}</span></div>`}).join('')}</div>`).join('');
+const minK=Math.min(...all.map(([,m,d])=>daysTo(m,d)));
+const who=all.filter(([,m,d])=>daysTo(m,d)===minK);
+const names=who.map(w=>esc(w[0])).join(' и ');
+const dd=`${who[0][2]} ${MON[who[0][1]-1]}`;
+document.getElementById('nextBd').innerHTML=minK===0
+ ?`<span class="ic">🎉</span><div><b>Сегодня день рождения: ${names}!</b><div class="muted">Не забудь поздравить в чате</div></div>`
+ :`<span class="ic">🎂</span><div><b>Следующий: ${names} — ${dd}</b><div class="muted">через ${minK} дн.</div></div>`;
+
+document.getElementById('people').innerHTML=people.map(p=>`<span>${esc(p)}</span>`).join('');
+
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const sn=document.getElementById('snow');
+  sn.innerHTML=Array.from({length:40},()=>{const s=2+Math.random()*5;return `<i style="left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${6+Math.random()*8}s;animation-delay:-${Math.random()*14}s"></i>`}).join('');
+}
+}
+</script>
+</body>
+</html>
